@@ -1,0 +1,118 @@
+.tournament {
+  padding: 3.2rem 0 10rem;
+  background-color: $white;
+
+  &__container {
+    display: grid;
+    grid-template-columns: 47.4rem 1fr;
+    gap: 4.4rem;
+  }
+
+  &__scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4.74 / 5.28;
+  }
+
+  &__img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52.8rem;
+    height: 61rem;
+  }
+
+  &__cover {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 52.8rem;
+    height: 61rem;
+    mix-blend-mode: color-burn;
+  }
+
+  &__content {
+  }
+
+  &__title {
+    font-family: Merriweather, serif;
+    font-weight: 400;
+    font-size: 3.6rem;
+    line-height: 1.35;
+    letter-spacing: 0em;
+    text-transform: uppercase;
+    align-self: center;
+    margin: 0 0 6rem;
+
+    & > span {
+      color: $red;
+    }
+  }
+
+  &__table, &__body {
+    display: block;
+    width: 100%;
+  }
+
+  &__table {
+    margin-bottom: 4.8rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 30.6rem 1fr;
+    width: 100%;
+
+    &:not(:last-child) {
+      border-bottom: 2px solid $border;
+    }
+  }
+
+  &__label, &__value {
+    line-height: 1.2;
+    letter-spacing: 0em;
+    text-align: left;
+  }
+
+  &__label {
+    font-weight: 400;
+    opacity: .7;
+    padding: 0 1.6rem 0 0;
+    border-right: 2px solid $border;
+  }
+
+  &__value {
+    font-weight: 600;
+    padding: 0 0 0 1.6rem;
+
+    &:not(:last-child) {
+      border-right: 2px solid $border;
+    }
+
+    span {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 54%;
+        left: -2px;
+        right: 2px;
+        height: 2px;
+        border-radius: 1rem;
+        background-color: $red;
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  &__row:not(:first-child) &__label, &__row:not(:first-child) &__value {
+    padding-top: 1.6rem;
+  }
+
+  &__row:not(:last-child) &__label, &__row:not(:last-child) &__value {
+    padding-bottom: 1.6rem;
+  }
+}

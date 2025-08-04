@@ -1,0 +1,84 @@
+@use "@styles/mixins" as *;
+@use "@styles/variables" as *;
+
+@include font-face("GolosText", "GolosText/GolosText-Regular", 400);
+@include font-face("GolosText", "GolosText/GolosText-Medium", 500);
+@include font-face("GolosText", "GolosText/GolosText-SemiBold", 600);
+@include font-face("GolosText", "GolosText/GolosText-Bold", 700);
+
+@include font-face("Merriweather", "Merriweather/Merriweather-Regular", 400);
+@include font-face("Merriweather", "Merriweather/Merriweather-Bold", 700);
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: min(10px, calc(100vw / 1366 * 10));
+
+  @include breakpoint-down($lg) {
+    font-size: calc(100vw / 1024 * 10);
+  }
+  
+  @include breakpoint-down($md) {
+    font-size: calc(100vw / 375 * 10);
+  }
+}
+
+body {
+  font-family: GolosText, sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  vertical-align: middle;
+  color: $text;
+  background-color: $bg;
+  margin: 0;
+}
+
+a {
+  color: $link;
+  text-decoration: none;
+
+  @include hover {
+    color: $text;
+  }
+}
+
+button {
+  font-family: GolosText, sans-serif;
+}
+
+input,
+textarea {
+  font-family: GolosText, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+img:not([src]) {
+  opacity: 0;
+  transition: $transition;
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.main {
+  flex-grow: 1;
+}
+
+.container {
+  padding-right: 2rem;
+  padding-left: 2rem;
+  max-width: 126.2rem;
+  margin: 0 auto;
+
+  @include breakpoint-down($md) {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}

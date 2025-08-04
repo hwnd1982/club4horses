@@ -1,0 +1,105 @@
+<section class="home js-home">
+  <div class="home__container container">
+    <div class="home__content">
+      <h1 class="home__title">
+        <span>Превратите уездный&nbsp;город</span>
+        <span>в&nbsp;столицу</span>
+        <span>земного&nbsp;шара</span>
+      </h1>
+      <p class="home__text">
+        Оплатите взнос на&nbsp;телеграммы для&nbsp;организации Международного васюкинского турнира по&nbsp;шахматам
+      </p>
+    </div>
+    <div class="home__controls">
+      {% include "@ui/button/template.twig" with {
+        href: "#support",
+        content: "Поддержать шахматную мысль",
+        classNames: "js-smooth-scroll",
+      } %}
+      {% include "@ui/button/template.twig" with {
+        href: "#tournament",
+        content: "Подробнее о&nbsp;турнире",
+        mode: "outlined",
+        classNames: "js-smooth-scroll",
+      } %}
+    </div>
+  </div>
+  <div class="home__background">
+    <div class="home__slice home__slice--deep--cover">
+      <picture>
+        <source media="(min-width: 768px)" data-srcset="assets/images/home/cover.png" />
+
+        <img
+          width="1920"
+          height="760"
+          data-srcset="assets/images/home-mobile.png 1x, assets/images/home-mobile@1.5x.png 1.5x"
+          data-src="assets/images/home-mobile.png"
+          alt=""
+          class="home__slice-img lazy"
+        />
+      </picture>
+    </div>
+
+    <div class="home__slice home__slice--deep--undercover">
+      <div class="home__scene js-scene-item">
+        <picture>
+          <source media="(min-width: 768px)" data-srcset="assets/images/home/sun.png" />
+
+          <img
+            width="660"
+            height="660"
+            data-srcset="assets/images/home/sun-mobile.png 1x, assets/images/home/sun-mobile@1.5x.png 1.5x"
+            data-src="assets/images/home/sun-mobile.png"
+            alt=""
+            class="home__sun lazy"
+          />
+        </picture>
+      </div>
+
+      <div class="home__scene js-scene-item">
+        <picture>
+          <img width="1920" height="760" data-src="assets/images/home/queen.png" alt="" class="home__slice-img lazy" />
+        </picture>
+
+        <picture>
+          <img width="1920" height="760" data-src="assets/images/home/king.png" alt="" class="home__slice-img lazy" />
+        </picture>
+      </div>
+
+      <picture>
+        <img width="1920" height="760" data-src="assets/images/home/city.png" alt="" class="home__slice-img lazy" />
+      </picture>
+    </div>
+
+    <div class="home__slice home__slice--deep--overcover">
+      <picture>
+        <img
+          width="1920"
+          height="760"
+          data-src="assets/images/home/city-border.png"
+          alt=""
+          class="home__slice-img lazy"
+        />
+      </picture>
+
+      <div class="home__scene js-scene-item">
+        <picture>
+          <img width="1920" height="760" data-src="assets/images/home/pawn.png" alt="" class="home__slice-img lazy" />
+        </picture>
+
+        <picture>
+          <img width="1920" height="760" data-src="assets/images/home/horse.png" alt="" class="home__slice-img lazy" />
+        </picture>
+      </div>
+    </div>
+  </div>
+
+  {% include "@ui/running-line/template.twig" with { 
+    classNames: "home__running-line", 
+    content: [
+      "Дело помощи утопающим — дело рук самих утопающих!",
+      "Шахматы двигают вперед не только культуру, но и экономику!",
+      "Лед тронулся, господа присяжные заседатели!",
+      ],
+  } only %}
+</section>

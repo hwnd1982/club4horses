@@ -1,0 +1,16 @@
+{% block classNameMain %}main{% endblock %}
+
+{% extends '@layouts/base.twig' %}
+
+{% block title %}Превратите уездный город встолицу земного шара</span>{% endblock %}
+
+{% block content %}
+  {% include "@widgets/home/template.twig" %}
+  {% include "@widgets/support/template.twig" %}
+  {% include "@widgets/tournament/template.twig" %}
+  {% include "@widgets/transformation/template.twig" %}
+{% endblock %}
+
+{% block modals %}
+
+{% endblock %}

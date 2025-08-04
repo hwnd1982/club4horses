@@ -1,0 +1,51 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10rem;
+  border: none;
+  text-decoration: none;
+
+  font-weight: 500;
+  font-size: 1.6rem;
+  letter-spacing: 0em;
+  text-align: center;
+
+  &:disabled {
+    color: $button-disabled;
+    pointer-events: none;
+  }
+
+  &--mode {
+    &--filled {
+      background-color: $button-black;
+      color: $white;
+
+      @include hover {
+        background-color: $button-hover;
+        color: $button-black;
+      }
+    }
+
+    &--outlined {
+      background-color: $clean;
+      color: $button-black;
+      box-shadow: 0 0 0 1.5px inset $button-black;
+
+      @include hover {
+        background-color: $button-black;
+        color: $white;
+      }
+    }
+  }
+
+  &--size {
+    &--m {
+      min-height: 7.2rem;
+      padding: 1.2rem 5rem;
+      line-height: 1.3;
+      width: 100%;
+      max-width: 26.4rem;
+    }
+  }
+}

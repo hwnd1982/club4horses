@@ -1,0 +1,18 @@
+{% set content = []|merge(content) %}
+{% set baseClasses = ['running-line'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  {% for index in 0..1 %}  
+    <p class="running-line__text" {{ index ? 'aria-hidden="true"'}}>
+      {% for phrase in content %}
+        <span class="running-line__phrase">{{ phrase }}</span>
+      {% endfor %}
+    </p>
+  {% endfor %}
+</div>

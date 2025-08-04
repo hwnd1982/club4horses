@@ -1,0 +1,25 @@
+@use "mixins" as *;
+
+$bg: #e9ded4;
+$white: #ffffff;
+$text: #313131;
+$link: #3057a2;
+$logo: #595653;
+$border: #d0d0d0;
+$shadow: #d9d9d933;
+$red: #f54932;
+$clean: #1f1f1f00;
+
+$button-black: #1f1f1f;
+$button-hover: #fbce51;
+$button-disabled: #d6d6d6;
+
+$transition: 0.4s ease-in-out;
+$transition-duration: 0.4s;
+
+$xxl: 1440px;
+$xl: 1200px;
+$lg: 992px;
+$md: 768px;
+$sm: 568px;
+$xs: 390px;

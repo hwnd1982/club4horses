@@ -1,0 +1,59 @@
+.running-line {
+  display: flex;
+  align-items: center;
+  min-height: 6rem;
+  padding: 1.8rem 0;
+  background-color: $red;
+  animation: runing 60s linear infinite;
+
+  &__text {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    font-family: Merriweather, serif;
+    font-size: 2.2rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: $white;
+    margin: 0;
+    transform: translate3d(var(--start), 0, 0);
+    animation: runing 30s linear infinite;
+
+    &:first-child {
+      --start: 0;
+      --end: -100%;
+    }
+
+    &:last-child {
+      --start: 100%;
+      --end: 0;
+    }
+  }
+
+  &__phrase {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+
+    &::after {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background-color: $white;
+      margin: 0 1.2rem;
+    }
+  }
+}
+
+@keyframes runing {
+  0% {
+    transform: translate3d(var(--start), -50%, 0);
+  }
+
+  to {
+    transform: translate3d(var(--end), -50%, 0);
+  }
+}

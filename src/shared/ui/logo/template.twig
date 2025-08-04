@@ -1,0 +1,21 @@
+{% set width = width ?: 245 %}
+{% set height = height ?: 36 %}
+
+{% set baseClasses = ['logo'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<div class="{{ allClasses|join(" ") }}">
+  <svg
+  class="icon"
+  width="{{ width }}"
+  height="{{ height }}"
+>
+  <use xlink:href="assets/images/logo.svg"></use>
+</svg>
+
+</div>

@@ -1,0 +1,54 @@
+.button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.4rem;
+  border: none;
+  text-decoration: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  background-color: $transp;
+
+  &:disabled {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  &--mode--clean {
+  }
+
+  &--mode--outline {
+    background-color: $transp;
+    color: $text;
+    box-shadow: 0 0 0 1.5px $transp inset;
+  }
+
+  &--mode--prime {
+    background-color: $prime;
+    color: $white;
+    box-shadow: 0 0 0 1.5px $prime inset;
+
+    @include hover {
+      color: $prime;
+    }
+  }
+
+  &._light {
+    background-color: $white;
+    color: $black;
+    box-shadow: 0 0 0 1.5px $white inset;
+
+    @include hover {
+      background-color: $prime;
+      color: $white;
+    }
+  }
+
+  & > .icon {
+    flex-shrink: 0;
+
+    & .fill {
+      color: red;
+    }
+  }
+}

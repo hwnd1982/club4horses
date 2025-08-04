@@ -1,0 +1,14 @@
+.logo {
+  display: block;
+
+  & .icon {
+    display: block;
+    color: $logo;
+    width: auto;
+    height: 3.6rem;
+
+    @include breakpoint-down($md) {
+      height: 3.2rem;
+    }
+  }
+}
