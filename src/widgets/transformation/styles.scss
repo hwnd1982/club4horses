@@ -1,13 +1,26 @@
 .transformation {
+  overflow: hidden;
   padding: 10rem 0;
   background-color: $white;
 
-  &__container {
+  @include breakpoint-down($md) {
+    padding: 6rem 0;
+    overflow: hidden;
   }
+
+  // &__container {
+  // }
 
   &__header {
     max-width: 80.6rem;
     margin-bottom: 5.4rem;
+
+    @include breakpoint-down($md) {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 0;
+    }
   }
 
   &__title {
@@ -17,6 +30,12 @@
     font-size: 5.4rem;
     line-height: 1.2;
     text-transform: uppercase;
+    margin: 0;
+
+    @include breakpoint-down($md) {
+      font-size: 3.6rem;
+      line-height: 1.1;
+    }
   }
 
   &__sources {
@@ -25,49 +44,89 @@
     margin: 0;
     vertical-align: text-bottom;
     color: $link;
-    padding-left: 1rem;
+    padding-left: 1.6rem;
+
+    @include breakpoint-down($md) {
+      padding-left: 0;
+      font-size: 1.8rem;
+    }
   }
 
   &__slider {
     position: relative;
+
+    @include breakpoint-down($md) {
+      padding-top: 14.8rem;
+      padding-right: 4rem;
+      margin-right: -4rem;
+      margin-bottom: 2.8rem;
+    }
   }
 
   &__slide {
-    display: flex;
-    gap: 2rem;
-
-    &--colunms {
-      &--two {
-        grid-column: span 2;
+    @include breakpoint-up($md) {
+      &--colunms {
+        &--two {
+          grid-column: span 2;
+        }
+      }
+  
+      &--rows {
+        &--two {
+          grid-row: span 2;
+        }
       }
     }
 
-    &--rows {
-      &--two {
-        grid-row: span 2;
-      }
+    @include breakpoint-down($md) {
+      width: calc(100% + 4rem);
+      padding-right: 4rem;
+    }
+  }
+
+  &__group {
+    display: flex;
+    height: 100%;
+    gap: 2rem;
+
+    @include breakpoint-down($md) {
+      padding: 6.2rem 2.4rem 3.4rem 2rem;
+      flex-direction: column;
+      width: 100%;
+      gap: 2.8rem;
+
+      background-repeat: no-repeat;
+      background-size: 84.5rem 42.5rem;
+      background-position: 50% 12%;
+      background-image: image-set(
+        url('assets/item-cover.webp') 1x,
+        url('assets/item-cover.png') 1x
+      );
     }
   }
 
   &__item {
     display: flex;
     gap: 1.6rem;
-    padding: 2rem;
     margin: 0;
     width: 100%;
     flex-grow: 1;
-    background-repeat: no-repeat;
-    background-size: 84.5rem 42.5rem;
-    background-position: 50% 12%;
-    background-image: image-set(
-      url('assets/item-cover.webp') 1x,
-      url('assets/item-cover.png') 1x
-    );
 
-    &--mode {
-      &--shadow {
-        background-color: $shadow;
-        background-blend-mode: multiply;
+    @include breakpoint-up($md) {
+      padding: 2rem 2.2rem 2rem 2rem;
+      background-repeat: no-repeat;
+      background-size: 84.5rem 42.5rem;
+      background-position: 50% 12%;
+      background-image: image-set(
+        url('assets/item-cover.webp') 1x,
+        url('assets/item-cover.png') 1x
+      );
+
+      &--mode {
+        &--shadow {
+          background-color: $shadow;
+          background-blend-mode: multiply;
+        }
       }
     }
   }
@@ -87,23 +146,54 @@
   &__text {
     font-weight: 500;
     max-width: 44.6rem;
+
+    @include breakpoint-down($md) {
+      font-size: 1.8rem;
+    }
   }
 
   &__plane {
     position: absolute;
     right: -6.4rem;
     bottom: 0;
+
+    @include breakpoint-down($md) {
+      top: 2rem;
+      left: 0;
+      right: auto;
+      bottom: auto;
+      width: calc(100% - 4rem);
+      transform: rotate(-3deg) translateX(1rem);
+      transition: $transition;
+
+      .slider-translating & {
+        transform: translateY(-15%);
+      }
+    }
+  }
+
+  &__controls {
+    display: none;
+
+    @include breakpoint-down($md) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+    }
+  }
+  
+  .slider-wrapper {
+    @include breakpoint-up($md) {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @include breakpoint-down($md) {
+      display: flex;
+      overscroll-behavior-inline: hidden;
+    }
   }
 }
 
-.slider {
-}
-
-.slider-wrapper {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
-.slider-slide {
-}

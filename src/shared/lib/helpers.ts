@@ -25,7 +25,7 @@ export function smoothScrollToElement(element: HTMLElement, repeat: boolean = tr
     offset = header.offsetHeight;
   }
 
-  window.store.lazyload.loadAll();
+  window.store.lazyload.update();
 
   window.scrollBy({
     top: element.getBoundingClientRect().top - offset,

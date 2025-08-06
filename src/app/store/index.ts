@@ -1,7 +1,9 @@
-import { ILazyLoadInstance } from "vanilla-lazyload";
+// import { ILazyLoadInstance } from "vanilla-lazyload";
+
+import { LazyLoader } from "@features/lazyload";
 
 export interface IStore {
-  lazyload?: ILazyLoadInstance;
+  lazyload?: LazyLoader;
 }
 
 const store: IStore = {};

@@ -15,10 +15,6 @@
 
 html {
   font-size: min(10px, calc(100vw / 1366 * 10));
-
-  @include breakpoint-down($lg) {
-    font-size: calc(100vw / 1024 * 10);
-  }
   
   @include breakpoint-down($md) {
     font-size: calc(100vw / 375 * 10);
@@ -76,9 +72,5 @@ img:not([src]) {
   padding-left: 2rem;
   max-width: 126.2rem;
   margin: 0 auto;
-
-  @include breakpoint-down($md) {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
 }
+

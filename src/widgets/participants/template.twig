@@ -1,0 +1,73 @@
+{% set participantsList = [
+  {
+    name: "Хозе-Рауль Капабланка",
+    rank: "Чемпион мира по шахматам",
+  },
+  {
+    name: "Эммануил Ласкер",
+    rank: "Чемпион мира по шахматам",
+  },
+  {
+    name: "Александр Алехин",
+    rank: "Чемпион мира по шахматам",
+  },
+  {
+    name: "Арон Нимцович",
+    rank: "Чемпион мира по шахматам",
+  },
+  {
+    name: "Рихард Рети",
+    rank: "Чемпион мира по шахматам",
+  },
+  {
+    name: "Остап Бендер",
+    rank: "Гроссмейстер",
+  },
+] %}
+
+<section class="participants js-participants">
+  <div class="participants__container container">
+    <div class="participants__header">
+      <h2 class="participants__title">Участники турнира</h2>
+      <div class="participants__controls">
+        {% include "@ui/button-icon/template.twig" with {
+          link: "arrow-left",
+          classNames: "participants__arrow js-slider-prev",
+          icon: {
+          width: 44,
+          height: 44,
+          }
+        } %}
+        <div class="slider-pagination"></div>
+        {% include "@ui/button-icon/template.twig" with {
+          link: "arrow-right",
+          classNames: "participants__arrow js-slider-next",
+          icon: {
+          width: 44,
+          height: 44,
+          }
+        } %}
+      </div>
+    </div>
+    <div class="participants__slider slider js-participants-slider">
+      <ul class="slider-wrapper participants__list">
+        {% for participant in participantsList %}
+          <li class="slider-slide participants__slide">
+            {% include "@ui/participant-card/template.twig" with {
+              name: participant.name,
+              rank: participant.rank,
+            } %}
+          </li>
+        {% endfor %}
+      </ul>
+      {% include "@ui/running-line/template.twig" with { 
+        classNames: "participants__running-line", 
+        content: [
+          "Дело помощи утопающим — дело рук самих утопающих!",
+          "Шахматы двигают вперед не только культуру, но и экономику!",
+          "Лед тронулся, господа присяжные заседатели!",
+          ],
+      } only %}
+    </div>
+  </div>
+</section>

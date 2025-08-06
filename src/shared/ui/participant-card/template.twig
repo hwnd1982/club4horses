@@ -1,0 +1,26 @@
+{% set name = name ?: "" %}
+{% set href = href ?: "#" %}
+{% set rank = rank ?: "" %}
+{% set photo = photo ?: "assets/images/participants/participant-photo.png" %}
+{% set photo2x = photo ?: "assets/images/participants/participant-photo@1.5x.png" %}
+
+{% set baseClasses = ['participant-card'] %}
+{%
+  set normalizedClassNames = classNames is defined and classNames
+  ? (classNames is iterable ? classNames : classNames|split(' '))
+  : []
+%}
+{% set allClasses = baseClasses|merge(normalizedClassNames) %}
+
+<article class="{{ allClasses|join(" ") }}">
+  <img width="266" height="266" data-src="{{ photo }}" alt="{{rank ~ ' ' ~ rank}}" data-srcset="{{ photo2x }} 1.5x" class="participant-card__photo lazy">
+  <h3 class="participant-card__name">{{ name }}</h3>
+  <p class="participant-card__rank">{{ rank }}</p>
+  {% include "@ui/button/template.twig" with {
+    href: href,
+    classNames: "participant-card__link",
+    size: "s",
+    mode: "linked",
+    content: "Подробнее",
+  } %}
+</article>

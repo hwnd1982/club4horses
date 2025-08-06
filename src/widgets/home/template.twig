@@ -27,13 +27,13 @@
   <div class="home__background">
     <div class="home__slice home__slice--deep--cover">
       <picture>
-        <source media="(min-width: 768px)" data-srcset="assets/images/home/cover.png" />
+        <source media="(min-width: 768.1px)" data-srcset="assets/images/home/cover.png" />
 
         <img
           width="1920"
           height="760"
-          data-srcset="assets/images/home-mobile.png 1x, assets/images/home-mobile@1.5x.png 1.5x"
-          data-src="assets/images/home-mobile.png"
+          data-srcset="assets/images/home/cover-mobile.png 1x, assets/images/home/cover-mobile@1.5x.png 1.5x"
+          data-src="assets/images/home/cover-mobile.png"
           alt=""
           class="home__slice-img lazy"
         />
@@ -43,7 +43,7 @@
     <div class="home__slice home__slice--deep--undercover">
       <div class="home__scene js-scene-item">
         <picture>
-          <source media="(min-width: 768px)" data-srcset="assets/images/home/sun.png" />
+          <source media="(min-width: 768.1px)" data-srcset="assets/images/home/sun.png" />
 
           <img
             width="660"
@@ -58,37 +58,56 @@
 
       <div class="home__scene js-scene-item">
         <picture>
-          <img width="1920" height="760" data-src="assets/images/home/queen.png" alt="" class="home__slice-img lazy" />
+          <img width="1920" height="760" data-src="assets/images/home/queen.png" alt="" class="home__slice-img lazy md-hidden" />
         </picture>
 
         <picture>
-          <img width="1920" height="760" data-src="assets/images/home/king.png" alt="" class="home__slice-img lazy" />
+          <source media="(min-width: 768.1px)" data-srcset="assets/images/home/king.png" />
+          <img 
+            width="1920" 
+            height="760" 
+            data-srcset="assets/images/home/king-mobile.png 1x, assets/images/home/king-mobile@1.5x.png 1.5x"
+            data-src="assets/images/home/king-mobile.png" alt="" 
+            class="home__slice-img lazy" 
+          />
         </picture>
       </div>
 
       <picture>
-        <img width="1920" height="760" data-src="assets/images/home/city.png" alt="" class="home__slice-img lazy" />
+        <source media="(min-width: 768.1px)" data-srcset="assets/images/home/city.png" />
+        <img 
+          width="1920" 
+          height="760"
+          data-srcset="assets/images/home/city-mobile@1.5x.png 1.5x"
+          data-src="assets/images/home/city-mobile.png" alt="" class="home__slice-img lazy"
+          />
       </picture>
     </div>
 
     <div class="home__slice home__slice--deep--overcover">
       <picture>
-        <img
-          width="1920"
+        <source media="(min-width: 768.1px)" data-srcset="assets/images/home/city-border.png" />
+        <img 
+          width="1920" 
           height="760"
-          data-src="assets/images/home/city-border.png"
-          alt=""
-          class="home__slice-img lazy"
+          data-srcset="assets/images/home/city-border-mobile@1.5x.png 2x"
+          data-src="assets/images/home/city-border-mobile.png" alt="" class="home__slice-img lazy"
         />
       </picture>
 
       <div class="home__scene js-scene-item">
         <picture>
-          <img width="1920" height="760" data-src="assets/images/home/pawn.png" alt="" class="home__slice-img lazy" />
+          <img width="1920" height="760" data-src="assets/images/home/pawn.png" alt="" class="home__slice-img lazy md-hidden" />
         </picture>
 
         <picture>
-          <img width="1920" height="760" data-src="assets/images/home/horse.png" alt="" class="home__slice-img lazy" />
+          <source media="(min-width: 768.1px)" data-srcset="assets/images/home/horse.png" />
+          <img 
+            width="1920"
+            height="760" 
+            data-srcset="assets/images/home/horse-mobile@1.5x.png 2x"
+            data-src="assets/images/home/horse-mobile.png" alt="" class="home__slice-img lazy" 
+          />
         </picture>
       </div>
     </div>

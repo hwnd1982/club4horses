@@ -1,0 +1,104 @@
+.participants {
+  position: relative;
+  padding: 10rem 0 20rem;
+  background-color: $white;
+  overflow: hidden;
+
+  @include breakpoint-down($md) {
+    padding: 6rem 0 13.8rem;
+  }
+
+  &__container {
+    @include breakpoint-down($md) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4rem;
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6rem;
+
+    @include breakpoint-down($md) {
+      display: contents;
+      margin-bottom: 0;
+    }
+  }
+
+  &__title {
+    font-family: Merriweather, serif;
+    font-weight: 400;
+    font-size: 5.4rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+    margin: 0;
+
+    @include breakpoint-down($md) {
+      font-size: 3.6rem;
+      line-height: 1.1;
+    }
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+  }
+
+  &__slider {
+    padding-right: 2rem;
+    margin-right: -4rem;
+
+    @include breakpoint-down($md) {
+      padding-right: 0;
+      margin-right: 0;
+      width: 100%;
+    }
+  }
+
+  &__list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__slide {
+    width: calc(100% / 3);
+    padding-right: 2rem;
+
+    @include breakpoint-down($md) {
+      width: 100%;
+      padding-right: 1.6rem;
+      padding-left: 1.6rem;
+    }
+  }
+
+  &__controls {
+    order: 1;
+  }
+
+  &__running-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .slider-pagination-fraction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 6.4rem;
+    font-size: 1.6rem;
+    color: $text-600;
+    gap: 1px;
+
+    & > .current {
+      color: $text;
+    }
+  }
+}
+

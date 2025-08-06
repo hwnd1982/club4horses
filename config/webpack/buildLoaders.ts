@@ -74,6 +74,7 @@ const buildLoaders = (options: WebpackBuildOptions): webpack.Configuration["modu
 
   const assetsLoader = {
     test: /\.(png|jpe?g|gif|svg)$/i,
+    exclude: path.resolve(paths.src, "shared/icons"),
     type: "asset/resource",
     generator: {
       filename: "assets/images/[name][ext][query]",

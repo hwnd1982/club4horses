@@ -8,14 +8,17 @@ export function initSceneParallax() {
   const home = document.querySelector<HTMLElement>(".js-home");
   const items = home?.querySelectorAll<HTMLElement>(".js-scene-item");
 
-  if (!home || !items.length) return;
+  if (!home || !items.length || window.innerWidth <= 768) return;
 
   const [item] = items;
   const {offsetHeight: height, offsetWidth: width} = home;
+  // const
 
   home.addEventListener("mousemove", throttle(parallax, getTransitionDuration(item)));
 
   function parallax(e: MouseEvent) {
+    if (window.innerWidth <= 768) return;
+
     const centerY = height / 2;
     const centerX = width / 2;
     const deltaX = (centerX - e.layerX) / centerX;
